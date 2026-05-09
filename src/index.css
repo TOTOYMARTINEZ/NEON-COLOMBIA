@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --color-neon-pink: #ff00ff;
+  --color-neon-purple: #9d00ff;
+  --color-neon-blue: #00f2ff;
+  --color-neon-green: #39ff14;
+  --color-dark-bg: #050505;
+  --color-charcoal: #111111;
+}
+
+@layer base {
+  body {
+    @apply bg-dark-bg text-white overflow-x-hidden font-sans;
+    cursor: default;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl shadow-[0_0_30px_rgba(0,0,0,0.5)];
+  }
+
+  .neon-glow-pink {
+    text-shadow: 0 0 15px #ff00ff, 0 0 30px #ff00ff;
+  }
+
+  .neon-border-pink {
+    box-shadow: 0 0 20px rgba(255, 0, 255, 0.6);
+    @apply border-neon-pink;
+  }
+
+  .neon-glow-blue {
+    text-shadow: 0 0 15px #00f2ff, 0 0 30px #00f2ff;
+  }
+
+  .neon-border-blue {
+    box-shadow: 0 0 20px rgba(0, 242, 255, 0.6);
+    @apply border-neon-blue;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-dark-bg;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-neon-purple/50 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-neon-purple;
+}
+
+/* Smoke effect container */
+#smoke-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 50;
+}
